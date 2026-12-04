@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candy Pop Birthday</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: linear-gradient(135deg, #ffdcf0, #fff0be);
+  }
+  #scene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    min-height: 560px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffdcf0, #fff0be);
+  }
+  .bubble {
+    position: absolute;
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.23);
+  }
+  .cloud {
+    position: absolute;
+    width: 140px; height: 42px;
+    border-radius: 50px;
+    background: rgba(255,255,255,.72);
+    filter: blur(.3px);
+  }
+  .cloud::before, .cloud::after {
+    content: "";
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+  }
+  .cloud::before { width: 65px; height: 60px; left: 25px; top: -25px; }
+  .cloud::after { width: 70px; height: 50px; left: 65px; top: -10px; }
+  .balloon {
+    position: absolute;
+    width: 48px; height: 61px;
+    border-radius: 50% 50% 47% 47%;
+    box-shadow: inset 9px 7px 0 rgba(255,255,255,.24);
+    animation: floatUp linear infinite;
+  }
+  .balloon::before {
+    content: "";
+    position: absolute;
+    left: 20px; bottom: -7px;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 9px solid currentColor;
+  }
+  .balloon::after {
+    content: "";
+    position: absolute;
+    width: 1px; height: 55px;
+    background: rgba(130,100,130,.7);
+    left: 24px; top: 60px;
+  }
+  @keyframes floatUp {
+    from { transform: translateY(110vh); }
+    to { transform: translateY(-180px); }
+  }
+  .confetti {
+    position: absolute;
+    width: 7px; height: 9px;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    from { transform: translateY(-20px) rotate(0); }
+    to { transform: translateY(110vh) rotate(540deg); }
+  }
+  .content {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .opening { max-width: 850px; }
+  .eyebrow {
+    color: #dc508c;
+    font: bold 28px Georgia, serif;
+    letter-spacing: 2px;
+    margin-bottom: 38px;
+  }
+  h1 {
+    color: #ff5a96;
+    font: bold clamp(42px, 8vw, 68px) Georgia, serif;
+    margin: 0 0 28px;
+    text-shadow: 0 3px 0 rgba(255,255,255,.35);
+  }
+  .opening p {
+    color: #824678;
+    font-size: clamp(16px, 2.5vw, 23px);
+    margin: 12px 0;
+  }
+  button {
+    border: 0;
+    border-radius: 40px;
+    padding: 22px 35px;
+    margin-top: 45px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    letter-spacing: .5px;
+    cursor: pointer;
+    background: linear-gradient(110deg, #ff78be, #ffaa78);
+    box-shadow: 0 8px 20px rgba(220,80,140,.22);
+    transition: transform .2s, box-shadow .2s;
+  }
+  button:hover { transform: translateY(-3px); box-shadow: 0 11px 24px rgba(220,80,140,.3); }
+  .footer {
+    color: #aa5a8c;
+    font: italic 18px Georgia, serif;
+    margin-top: 45px;
+  }
+  .card {
+    width: min(700px, 94vw);
+    padding: 35px 28px 28px;
+    border: 4px solid #ff96c8;
+    border-radius: 35px;
+    background: rgba(255,255,255,.86);
+    box-shadow: 0 18px 55px rgba(185,90,140,.15);
+  }
+  .card .eyebrow { font-size: 24px; margin: 0 0 24px; }
+  .card h2 {
+    color: #ff64a0;
+    font: bold clamp(34px, 6vw, 50px) Georgia, serif;
+    margin: 0 0 30px;
+  }
+  .card p {
+    color: #86508c;
+    font-size: clamp(15px, 2.1vw, 20px);
+    line-height: 1.5;
+    margin: 12px 0;
+  }
+  .card .thanks { font-size: 16px; margin-top: 22px; }
+  .card .warm { color: #c85a96; font: italic 20px Georgia, serif; margin-top: 18px; }
+  .card .signature { color: #dc468c; font: bold 23px Georgia, serif; margin-top: 5px; }
+  .card button { padding: 14px 55px; margin-top: 20px; }
+  [hidden] { display: none !important; }
+  @media (max-height: 650px) {
+    .card { padding: 18px 22px; }
+    .card h2 { margin-bottom: 15px; }
+    .card p { margin: 7px 0; }
+    .card .thanks { margin-top: 10px; }
+    .card button { margin-top: 8px; }
+  }
+</style>
+</head>
+<body>
+<div id="scene">
+  <div id="decor"></div>
+  <main class="content">
+    <section class="opening" id="opening">
+      <div class="eyebrow">SWEET MOMENTS</div>
+      <h1>HAPPY BIRTHDAY!</h1>
+      <p>Today is a day full of happiness and magic</p>
+      <p>Let's make this moment unforgettable</p>
+      <button id="openBtn">OPEN YOUR SURPRISE</button>
+      <div class="footer">A little happiness made just for you</div>
+    </section>
+
+    <section class="card" id="message" hidden>
+      <div class="eyebrow">A SPECIAL DAY FOR YOU</div>
+      <h2>HAPPY BIRTHDAY!</h2>
+      <p>May your days be filled with laughter,<br>beautiful memories, and endless happiness.</p>
+      <p>May every dream you have come closer,<br>and may every new chapter bring something wonderful.</p>
+      <p class="thanks">Thank you for sharing your knowledge and inspiration.</p>
+      <div class="warm">Warmest wishes,</div>
+      <div class="signature">Dea Simamora</div>
+      <button id="backBtn">BACK</button>
+    </section>
+  </main>
+</div>
+<script>
+  const colors = ["#ff69b4", "#ffb450", "#82c8ff", "#b482ff", "#ffe664", "#64e6be"];
+  const decor = document.getElementById("decor");
+
+  // Lingkaran dekorasi dan awan
+  for (let i = 0; i < 15; i++) {
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.style.left = ((i * 73) % 100) + "%";
+    bubble.style.top = ((i * 97) % 100) + "%";
+    decor.appendChild(bubble);
+  }
+  [[6, 12], [72, 15], [33, 6], [82, 50]].forEach(([x, y]) => {
+    const cloud = document.createElement("div");
+    cloud.className = "cloud";
+    cloud.style.left = x + "%";
+    cloud.style.top = y + "%";
+    decor.appendChild(cloud);
+  });
+
+  // Balon bergerak naik
+  for (let i = 0; i < 6; i++) {
+    const balloon = document.createElement("div");
+    balloon.className = "balloon";
+    balloon.style.left = (8 + i * 15) + "%";
+    balloon.style.top = "100%";
+    balloon.style.background = colors[i];
+    balloon.style.color = colors[i];
+    balloon.style.animationDuration = (13 + (i % 3) * 4) + "s";
+    balloon.style.animationDelay = (-i * 2.5) + "s";
+    decor.appendChild(balloon);
+  }
+
+  // Confetti jatuh
+  for (let i = 0; i < 100; i++) {
+    const piece = document.createElement("div");
+    piece.className = "confetti";
+    piece.style.left = Math.random() * 100 + "%";
+    piece.style.top = (Math.random() * 100) + "%";
+    piece.style.background = colors[i % colors.length];
+    piece.style.borderRadius = i % 2 === 0 ? "50%" : "1px";
+    piece.style.width = (5 + i % 6) + "px";
+    piece.style.height = (5 + i % 6) + "px";
+    piece.style.animationDuration = (4 + Math.random() * 5) + "s";
+    piece.style.animationDelay = (-Math.random() * 8) + "s";
+    decor.appendChild(piece);
+  }
+
+  const opening = document.getElementById("opening");
+  const message = document.getElementById("message");
+  document.getElementById("openBtn").addEventListener("click", () => {
+    opening.hidden = true;
+    message.hidden = false;
+  });
+  document.getElementById("backBtn").addEventListener("click", () => {
+    message.hidden = true;
+    opening.hidden = false;
+  });
+</script>
+</body>
+</html>
